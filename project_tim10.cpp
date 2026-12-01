@@ -20,7 +20,7 @@ int  kecepatanKetik  = 8;
 string RESET, MERAH, HIJAU, KUNING, BIRU, UNGU, CYAN, PUTIH, ABU;
 
 void tampilkanLogo() {
-    cout << CYAN << R"ASCII(
+    cout << CYAN << R"ASCII(,7
   ____  _____    _    ____  _     ___ _   _ _____ 
  |  _ \| ____|  / \  |  _ \| |   |_ _| \ | | ____|
  | | | |  _|   / _ \ | | | | |    | ||  \| |  _|  
@@ -1185,8 +1185,8 @@ void faseRuangSidang() {
     tampilStatus();
     cout << endl;
     cerita("Kamu berdiri di depan meja penguji dengan laptop siap demo.");
-    dialog(DOSEN, "Silakan demonstrasikan proyek '" + namaProyek + "' kalian.");
-    dialog(DOSEN, "Jelaskan juga kenapa program ini layak disebut solusi manajemen & IT!");
+    dialog(DOSEN, "Udah siap ya? yuk boleh di demonstrasikan proyek '" + namaProyek + "' kalian.");
+    dialog(DOSEN, "Jelasin juga, ini program nya layak disebut solusi manajemen & IT atau tidak.");
 
     cout << "\n  Bagaimana strategimu menghadapi sesi tanya jawab penguji?" << endl;
     cout << "  [1] Jelaskan alur logika kode, variabel, & percabangan secara runtut" << endl;
@@ -1216,7 +1216,7 @@ void faseRuangSidang() {
             }
             break;
         case 3:
-            dialog(DOSEN, "Penjelasannya terlalu singkat, konsepnya kurang tergali.");
+            dialog(DOSEN, "singkat banget penjelasannya, udah ngantuk ya?.");
             efek(-5, 14, 0.0, 0, 0);
             break;
     }
@@ -1239,15 +1239,15 @@ void faseYudisium() {
          << ABU << "  (5 ke atas = sangat siap)" << RESET << endl;
 
     if (kesiapanUjian >= 5) {
-        dialog(DOSEN, "Presentasi dan penguasaan kodemu sangat baik. Selamat!");
+        dialog(DOSEN, "Oke keren-keren presentasi nya. udah siap nyari loker inimah.");
         perubahanIpk = 0.05;
         tambahanStres = -5;
     } else if (kesiapanUjian >= 3) {
-        dialog(DOSEN, "Program berjalan cukup baik, ada sedikit catatan revisi minor.");
+        dialog(DOSEN, "Oke, cukup baik ya. Tapi ada sedikit catatan revisi minor.");
         perubahanIpk = -0.10;
         tambahanStres = 5;
     } else {
-        dialog(DOSEN, "Penguasaan materi dan persiapanmu masih kurang. Banyak revisi!");
+        dialog(DOSEN, "Masih kurang ya ini persiapannya. Banyak revisi!");
         perubahanIpk = -0.35;
         tambahanStres = 15;
         buzzer(1);
